@@ -34,12 +34,11 @@ classifiers = [
 ]
 
 [project.urls]
+Homepage = "https://matthewdeanmartin.github.io/pycodetags/"
 Repository = "https://github.com/matthewdeanmartin/pycodetags"
 Documentation = "https://pycodetags.readthedocs.io/en/latest/"
 Changelog = "https://github.com/matthewdeanmartin/pycodetags/blob/main/CHANGELOG.md"
-
-homepage = "https://github.com/matthewdeanmartin/pycodetags"
-issues = "https://github.com/matthewdeanmartin/pycodetags/issues"
+Issues = "https://github.com/matthewdeanmartin/pycodetags/issues"
 # support – e.g. chat or forum - TODO
 
 [tool.hatch.build.targets.sdist]

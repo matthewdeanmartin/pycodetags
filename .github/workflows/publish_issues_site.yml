@@ -1,70 +1,68 @@
-name: Publish Issues Site
+name: Publish project site
 
 on:
-  # Runs on pushes targeting the default branch
   push:
-    branches: ["main"]
+    branches: [main]
+  workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
 
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
 jobs:
   build:
-    runs-on: ubuntu-latest
-
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - name: Install Hugo
+        env:
+          HUGO_VERSION: '0.164.0'
+          HUGO_SHA256: 'd9c8b17285ea4ec004d9f814273ea910f2051ce02c284993fd1f91ba455ae50d'
+        run: |
+          archive="hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          curl --fail --location --silent --show-error \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/${archive}" \
+            --output "$archive"
+          printf '%s  %s\n' "$HUGO_SHA256" "$archive" | sha256sum --check
+          tar -xzf "$archive" hugo
+          sudo install -m 0755 hugo /usr/local/bin/hugo
+      - name: Build homepage
+        run: hugo --source homepage --destination ../public --minify
+      - uses: actions/setup-python@v7.0.0
         with:
           python-version: '3.14'
-
-      - name: Install uv and pipx
+      - uses: astral-sh/setup-uv@v10.3.0
+      - name: Install issue report dependencies
         run: |
-          pip install uv && pip install pipx
-
-      - name: Install global dependencies
+          uv pip install --system --only-binary :all: jmespath pluggy jinja2 hatchling
+          uv pip install --system --no-build-isolation --no-deps . ./plugins/pycodetags_issue_tracker
+      - name: Generate issue report
         run: |
-          pipx install uv && pipx install "coderoller" && \
-          pipx install isort && pipx install black && pipx install bandit && \
-          pipx install pylint && pipx install poetry && pipx install hatch
-
-      - name: Install Dependencies
-        run: uv sync
-
-      - name: Run make issues
-        run: chmod +x *.sh && uv run make issues
-
-      - name: Upload static files as artifact
-        id: deployment
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+          pycodetags issues --src pycodetags --src plugins/pycodetags_issue_tracker/pycodetags_issue_tracker --format html --output public/issues
+          pycodetags data --src pycodetags --src plugins/pycodetags_issue_tracker/pycodetags_issue_tracker --format json > public/issues/data.json
+          cp public/issues/data.json public/data.json
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5.0.0
         with:
-          path: issues_site/
+          path: public/
 
-  deploy-site:
-    name: Deploy HTML site to GitHub Pages
-    runs-on: ubuntu-latest
+  deploy:
+    runs-on: ubuntu-24.04
     needs: build
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     permissions:
       pages: write
       id-token: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Setup Pages
-        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-
-# already done?
-#      - name: Upload HTML site
-#        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-#        with:
-#          path: ./issues_site
-
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        uses: actions/deploy-pages@v5.0.1

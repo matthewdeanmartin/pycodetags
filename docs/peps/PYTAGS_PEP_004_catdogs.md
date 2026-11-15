@@ -3,7 +3,7 @@
 | PEP:             | 004                                                                               |
 |------------------|-----------------------------------------------------------------------------------|
 | Title:           | Catdogs – Unified List/Scalar Hybrid Types                                        |
-| Author:          | Matthew Martin [matthewdeanmartin@gmail.com](mailto\:matthewdeanmartin@gmail.com) |
+| Author:          | Matthew Martin [matthewdeanmartin@gmail.com](mailto:matthewdeanmartin@gmail.com) |
 | Author:          | ChatGPT (gpt-4-turbo, OpenAI)                                                     |
 | Status:          | Draft                                                                             |
 | Type:            | Standards Track                                                                   |

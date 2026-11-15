@@ -4,7 +4,7 @@
 | PEP:             | 006                                                                               |
 |------------------|-----------------------------------------------------------------------------------|
 | Title:           | Textbook Scrum Support for `pycodetags-issue-tracker` Plugin                      |
-| Author:          | Matthew Martin [matthewdeanmartin@gmail.com](mailto\:matthewdeanmartin@gmail.com) |
+| Author:          | Matthew Martin [matthewdeanmartin@gmail.com](mailto:matthewdeanmartin@gmail.com) |
 | Author:          | ChatGPT (gpt-4-turbo, OpenAI)                                                     |
 | Status:          | Draft                                                                             |
 | Type:            | Standards Track                                                                   |

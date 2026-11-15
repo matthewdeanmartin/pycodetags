@@ -1,0 +1,8 @@
+baseURL = 'https://matthewdeanmartin.github.io/pycodetags/'
+locale = 'en-us'
+title = 'pycodetags — structured data in Python comments'
+disableKinds = ['taxonomy', 'term', 'RSS']
+enableRobotsTXT = true
+
+[params]
+description = 'Read, write, query, and report on structured records in Python comments.'

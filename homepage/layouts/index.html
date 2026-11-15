@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ site.Params.description }}">
+  <meta name="theme-color" content="#101b24">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ site.Title }}">
+  <meta property="og:description" content="{{ site.Params.description }}">
+  <meta property="og:url" content="{{ site.BaseURL }}">
+  <link rel="canonical" href="{{ site.BaseURL }}">
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+  <title>{{ site.Title }}</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="brand" href="{{ site.BaseURL }}"><span class="brand-mark">#</span> pycodetags</a>
+    <nav aria-label="Main navigation">
+      <a href="#how-it-works">How it works</a>
+      <a href="https://pycodetags.readthedocs.io/en/latest/">Documentation</a>
+      <a href="{{ "issues/" | relURL }}">Issue report</a>
+      <a href="https://github.com/matthewdeanmartin/pycodetags">GitHub ↗</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">A Python library for code comments that do more</p>
+        <h1>Keep the context <em>with the code.</em></h1>
+        <p class="lede">Turn TODOs, requirements, and design notes into structured records you can read, update, query, and report on. The comments stay readable where developers need them.</p>
+        <div class="actions"><a class="button primary" href="https://pycodetags.readthedocs.io/en/latest/">Read the docs <span aria-hidden="true">↗</span></a><a class="button secondary" href="#how-it-works">See an example ↓</a></div>
+        <p class="install">Install with <code>pip install pycodetags</code> <span>· Python 3.11–3.15</span></p>
+      </div>
+      <div class="code-window" aria-label="Example Python code with a structured comment">
+        <div class="window-bar"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><span>exports.py</span><span class="window-label">TDG schema</span></div>
+        <pre><code><span class="code-comment"># DATA: Customer export policy</span>
+<span class="code-meta"># owner=analytics retention_days=30</span>
+<span class="code-comment"># Remove generated exports after</span>
+<span class="code-comment"># their retention period.</span>
+<span class="code-keyword">def</span> <span class="code-fn">export_customers</span>():
+    <span class="code-keyword">pass</span></code></pre>
+        <div class="code-foot"><span class="pulse"></span> Source stays human readable <span class="arrow">→</span> Records become queryable</div>
+      </div>
+    </section>
+    <section class="rule wrap" aria-hidden="true"><span>01 / THE IDEA</span><span>COMMENTS → RECORDS</span></section>
+    <section class="intro wrap" id="how-it-works"><div><p class="eyebrow">Structure without a new workflow</p><h2>A comment can carry its own context.</h2></div><p>Give a code tag a title, named properties, and a description. pycodetags parses that information into Python objects while leaving the source file intact. Choose a built-in format or define a schema that fits your project.</p></section>
+    <section class="features wrap" aria-label="Core features">
+      <article><span class="feature-num">01</span><h3>Read &amp; write</h3><p>Load records from text or inspect Python files. Update and delete comments in place with checks against stale file content.</p><a href="https://pycodetags.readthedocs.io/en/latest/getting_started/">Get started ↗</a></article>
+      <article><span class="feature-num">02</span><h3>Find what matters</h3><p>Collect records as JSON or build a SQLite snapshot for repeated queries across your source tree.</p><a href="https://pycodetags.readthedocs.io/en/latest/usage/">Explore usage ↗</a></article>
+      <article><span class="feature-num">03</span><h3>Extend the model</h3><p>Use plugins for application-specific behavior, including validation and reports from the issue-tracker plugin.</p><a href="{{ "issues/" | relURL }}">View issue report ↗</a></article>
+    </section>
+    <section class="formats wrap"><div><p class="eyebrow">Two formats, one purpose</p><h2>Use the comment style that fits.</h2><p>TDG puts fields after the title. Extended PEP-350 keeps them in a closing metadata block. Both forms remain plain Python comments.</p><a class="text-link" href="https://pycodetags.readthedocs.io/en/latest/data_tags/">Compare the formats ↗</a></div><div class="format-card"><span>TDG</span><pre><code># TODO: Explain invalid dates
+# assignee=alice priority=high
+# Include the row number.</code></pre><span>EXTENDED PEP-350</span><pre><code># TODO: Explain invalid dates
+# Include the row number.
+# &lt;assignee=alice priority=high&gt;</code></pre></div></section>
+    <section class="report wrap"><div><p class="eyebrow">See the output</p><h2>From source comments to an issue report.</h2><p>Explore the issue-tracker plugin’s generated HTML report to see structured comments collected into a browsable view.</p></div><a class="button light" href="{{ "issues/" | relURL }}">Open the issue report ↗</a></section>
+  </main>
+  <footer class="wrap"><div><strong><span class="brand-mark">#</span> pycodetags</strong><p>Structured code tags, close to the code.</p></div><nav aria-label="Footer navigation"><a href="https://pycodetags.readthedocs.io/en/latest/">Documentation</a><a href="https://github.com/matthewdeanmartin/pycodetags">Source</a><a href="https://pypi.org/project/pycodetags/">PyPI</a><a href="https://github.com/matthewdeanmartin/pycodetags/issues">Report a bug</a></nav></footer>
+</body>
+</html>

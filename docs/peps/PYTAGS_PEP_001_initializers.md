@@ -3,7 +3,7 @@
 | PEP:             | 001                                                                                             |
 |------------------|-------------------------------------------------------------------------------------------------|
 | Title:           | Default Initializers for Data Tag Fields                                                        |
-| Author:          | Matthew Martin [matthewdeanmartin@gmail.com](mailto\:matthewdeanmartin@gmail.com)               |
+| Author:          | Matthew Martin [matthewdeanmartin@gmail.com](mailto:matthewdeanmartin@gmail.com)               |
 | Author:          | [ChatGPT (gpt-4-turbo, OpenAI)](https://chatgpt.com/share/68728893-3324-8007-bcd1-164a8338beda) |
 | Status:          | Draft                                                                                           |
 | Type:            | Standards Track                                                                                 |

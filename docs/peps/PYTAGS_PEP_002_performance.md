@@ -3,7 +3,7 @@
 | PEP:             | 002                                                                               |
 |------------------|-----------------------------------------------------------------------------------|
 | Title:           | Standardizing and Expanding the Plugin Architecture in PyCodeTags                 |
-| Author:          | Matthew Martin [matthewdeanmartin@gmail.com](mailto\:matthewdeanmartin@gmail.com) |
+| Author:          | Matthew Martin [matthewdeanmartin@gmail.com](mailto:matthewdeanmartin@gmail.com) |
 | Author:          | ChatGPT (gpt-4-turbo, OpenAI)                                                     |
 | Status:          | Draft                                                                             |
 | Type:            | Standards Track                                                                   |

@@ -214,3 +214,6 @@ demo_reports/default.xt
 /.pycodetags.sqlite3-journal
 /.pycodetags.sqlite3-wal
 /.pycodetags.sqlite3-shm
+/homepage/public/
+/homepage/.hugo_build.lock
+/public/

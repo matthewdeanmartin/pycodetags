@@ -3,7 +3,7 @@
 | PEP:             | 007                                                                               |
 |------------------|-----------------------------------------------------------------------------------|
 | Title:           | Adding Update Functionality to PyCodeTags                                         |
-| Author:          | Matthew Martin [matthewdeanmartin@gmail.com](mailto\:matthewdeanmartin@gmail.com) |
+| Author:          | Matthew Martin [matthewdeanmartin@gmail.com](mailto:matthewdeanmartin@gmail.com) |
 | Author:          | Gemini 2.5 Flash (a large language model by Google)                               |
 | Status:          | Draft                                                                             |
 | Type:            | Standards Track                                                                   |

@@ -26,7 +26,7 @@ readable in the source file while also being available as data to Python program
 pip install pycodetags
 ```
 
-Supports Python 3.9–3.15. For command-line use in a separate environment:
+Supports Python 3.11–3.15. For command-line use in a separate environment:
 
 ```shell
 pipx install pycodetags
@@ -167,16 +167,9 @@ can be used on its own.
 
 ## More information
 
+- [Project homepage](https://matthewdeanmartin.github.io/pycodetags/)
+- [Full documentation](https://pycodetags.readthedocs.io/en/latest/)
 - [Core reference](spec/core_reference.md)
 - [Contributing](docs/CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
 - [Report a bug](https://github.com/matthewdeanmartin/pycodetags/issues)
-
-
-## Python 3.15 RC3 verification (2026-10-04)
-
-Refreshed dependencies with `uv lock --upgrade`; lock check passes. 471 tests pass / 6 skip with stable and prerelease-allowed dependencies on Python 3.15.0rc3 and on 3.14.7, using published wheels only. The experimental environments selected no dependency prereleases. Full development setup remains wheel-blocked by linkcheckmd; broad quality gates requiring it were not run.
-
-Only core tests were checked; plugin projects were outside this verification.
-
-No dependency source builds or GitHub jobs. Changes local; human operators decide releases and upstream reporting.

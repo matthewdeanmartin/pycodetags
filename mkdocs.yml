@@ -36,6 +36,7 @@ nav:
   - "Plugins":
       - "Plugin Directory": "plugins/plugin_list.md"
       - "Making a plugin": "plugins/plugin_how_to.md"
+      - "Plugin Manual": "plugins/plugin_manual_v2.md"
   - "API": "API.md"
   - "Design":
       - "001 Initializers" : "peps/PYTAGS_PEP_001_initializers.md"
@@ -54,6 +55,7 @@ nav:
       - "TODO Objects": "PRIOR_ART_TODO_OBJECTS.md"
   - "Change Log": "CHANGELOG.md"
   - "Contributing": "CONTRIBUTING.md"
+  - "Releasing": "releasing.md"
 
 validation:
   nav:
