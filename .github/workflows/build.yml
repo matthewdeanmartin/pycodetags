@@ -18,10 +18,10 @@ jobs:
         with:
           ref: ${{ inputs.source_ref || github.sha }}
           persist-credentials: false
-      - uses: actions/setup-python@v7.0.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.14'
-      - uses: astral-sh/setup-uv@v10.3.0
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: uv pip install --system . pytest pytest-cov hypothesis jinja2
       - run: python -m pytest tests --cov=pycodetags --cov-fail-under=65
       - run: uv pip install --system ./plugins/pycodetags_issue_tracker ./plugins/pycodetags_chat ./plugins/pycodetags_universal

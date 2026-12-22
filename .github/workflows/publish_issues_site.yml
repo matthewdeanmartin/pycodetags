@@ -34,10 +34,10 @@ jobs:
           sudo install -m 0755 hugo /usr/local/bin/hugo
       - name: Build homepage
         run: hugo --source homepage --destination ../public --minify
-      - uses: actions/setup-python@v7.0.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.14'
-      - uses: astral-sh/setup-uv@v10.3.0
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Install issue report dependencies
         run: |
           uv pip install --system --only-binary :all: jmespath pluggy jinja2 hatchling
@@ -48,7 +48,7 @@ jobs:
           pycodetags data --src pycodetags --src plugins/pycodetags_issue_tracker/pycodetags_issue_tracker --format json > public/issues/data.json
           cp public/issues/data.json public/data.json
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5.0.0
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: public/
 

@@ -28,10 +28,10 @@ jobs:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@v7.0.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.14'
-      - uses: astral-sh/setup-uv@v10.3.0
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: uv sync --frozen --group dev
       - name: Verify component release isolation
         run: uv run --frozen pytest tests/test_monorepo_releases.py -q
@@ -69,7 +69,7 @@ jobs:
           echo "package=$PACKAGE" >> "$GITHUB_OUTPUT"
   build:
     needs: bump
-    uses: ./.github/workflows/build.yml
+    uses: $/.github/workflows/build.yml
     with:
       source_ref: ${{ needs.bump.outputs.sha }}
   publish:
@@ -101,10 +101,10 @@ jobs:
         with:
           ref: ${{ needs.bump.outputs.sha }}
           persist-credentials: false
-      - uses: actions/setup-python@v7.0.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.14'
-      - uses: astral-sh/setup-uv@v10.3.0
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: uv sync --frozen --group dev
       - name: Open or update release PR
         env:
