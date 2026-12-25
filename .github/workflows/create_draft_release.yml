@@ -1,56 +1,30 @@
+---
 name: Create Draft Release
-
-concurrency: changelog
-
+concurrency: draft-release
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      component:
-        description: Component to draft
-        type: choice
-        default: default
-        options: [default, pycodetags-issue-tracker]
-      version:
-        description: Optional version override; otherwise infer from this component's changelog
-        type: string
-        required: false
-
 permissions:
-  contents: write
-
+  contents: read
 jobs:
   release:
+    name: Draft merged, unpublished versions
     runs-on: ubuntu-latest
-
+    permissions:
+      contents: write # Create or update the draft release.
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-
-      - name: Set up Python 3.14
-        uses: actions/setup-python@v7.1.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
-          python-version: "3.14"
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@v10.4.2
-        with:
-          enable-cache: true
-
-      - name: Sync dependencies
-        run: uv sync --frozen
-
-      - name: Update draft release
+          enable-cache: false
+      - name: Create draft release
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          COMPONENT: ${{ inputs.component || 'default' }}
-          REPOSITORY: ${{ github.repository }}
-          VERSION: ${{ inputs.version }}
         run: |
-          args=()
-          if [ -n "$VERSION" ]; then args+=(--version "$VERSION"); fi
-          uv run --frozen kaclm --component "$COMPONENT" github-release --repository "$REPOSITORY" "${args[@]}"
+          for component in default pycodetags-issue-tracker; do
+            uvx --from keepachangelog-manager-fork==6.13.0 kaclm --component "$component" github-release --repository "$GITHUB_REPOSITORY" --pending-only
+          done
