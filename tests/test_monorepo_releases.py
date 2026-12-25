@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 @pytest.mark.parametrize(
     "component,tag,selected",
     [
-        ("default", "v0.8.2", ["pyproject.toml", "pycodetags/__about__.py", "CHANGELOG.md"]),
+        ("default", "v0.8.2", ["pyproject.toml", "pycodetags/__about__.py", "CHANGELOG.md", "uv.lock"]),
         (
             "pycodetags-issue-tracker",
             "pycodetags-issue-tracker-v0.4.1",
@@ -24,12 +24,13 @@ ROOT = Path(__file__).resolve().parents[1]
                 "plugins/pycodetags_issue_tracker/pyproject.toml",
                 "plugins/pycodetags_issue_tracker/pycodetags_issue_tracker/__about__.py",
                 "plugins/pycodetags_issue_tracker/CHANGELOG.md",
+                "uv.lock",
             ],
         ),
     ],
 )
 def test_release_changes_only_component_files(tmp_path, component, tag, selected):
-    """A real release must preserve siblings and the shared lockfile byte for byte."""
+    """A real release must preserve siblings; the shared lockfile changes only this component's version."""
     files = [ROOT / "pyproject.toml", ROOT / "CHANGELOG.md", ROOT / "uv.lock", ROOT / "pycodetags/__about__.py"]
     for pattern in ("pyproject.toml", "CHANGELOG.md", "__about__.py"):
         files.extend((ROOT / "plugins").rglob(pattern))
@@ -63,7 +64,7 @@ def test_release_changes_only_component_files(tmp_path, component, tag, selected
 
     preview = json.loads(invoke("release-bump", "--version", tag, "--dry-run", "--yes").stdout)
     assert preview["tag_name"] == tag
-    assert {Path(value).relative_to(tmp_path).as_posix() for value in preview["bump_candidates"]} == set(selected[:2])
+    assert {Path(value).relative_to(tmp_path).as_posix() for value in preview["bump_candidates"]} == {*selected[:2], "uv.lock"}
     invoke("release", "--override-version", tag, "--bump-versions", "--yes")
     changed = {relative for relative, content in before.items() if (tmp_path / relative).read_bytes() != content}
     assert changed == set(selected)
