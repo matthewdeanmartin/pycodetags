@@ -24,7 +24,7 @@ __keywords__ = ["pep350", "pep-350", "codetag", "codetags", "code-tags", "code-t
 __license__ = "MIT"
 __requires_python__ = ">=3.9"
 __status__ = "4 - Beta"
-__homepage__ = "https://github.com/matthewdeanmartin/pycodetags"
+__homepage__ = "https://matthewdeanmartin.github.io/pycodetags/"
 __repository__ = "https://github.com/matthewdeanmartin/pycodetags"
 __documentation__ = "https://pycodetags.readthedocs.io/en/latest/"
 __issues__ = "https://matthewdeanmartin.github.io/pycodetags/"

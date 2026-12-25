@@ -22,11 +22,12 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 
-homepage = "https://github.com/matthewdeanmartin/pycodetags"
+[project.urls]
+homepage = "https://matthewdeanmartin.github.io/pycodetags/"
 # development
 repository = "https://github.com/matthewdeanmartin/pycodetags"
 documentation = "https://pycodetags.readthedocs.io/en/latest/"
-issues = "https://matthewdeanmartin.github.io/pycodetags/"
+issues = "https://github.com/matthewdeanmartin/pycodetags/issues"
 
 changelog = "https://github.com/matthewdeanmartin/pycodetags/blob/main/CHANGELOG.md"
 # support – e.g. chat or forum - TODO
