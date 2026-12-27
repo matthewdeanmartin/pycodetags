@@ -4,7 +4,7 @@ version = "0.8.1"
 description = "Structured code tags with explicit TDG and extended PEP-350 schemas"
 readme = "README.md"
 authors = [{ name = "Matthew Martin", email = "matthewdeanmartin@gmail.com" }]
-keywords = ["pep350","pep-350", "codetag", "codetags", "code-tags", "code-tag", "TODO", "FIXME","pycodetags"]
+keywords = ["pep-350", "codetags", "todo", "fixme", "source-code-analysis", "python-tooling"]
 license = "MIT"
 # Pin these explicitly: hatchling's default license glob otherwise walks any
 # non-ignored virtualenv in the tree and drags every dependency's LICENSE
@@ -31,6 +31,7 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
+    "Topic :: Software Development :: Quality Assurance",
 ]
 
 [project.urls]
