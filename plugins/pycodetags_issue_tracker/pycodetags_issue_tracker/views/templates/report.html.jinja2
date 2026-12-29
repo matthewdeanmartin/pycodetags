@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-kj0RvDR/+W7qFxvOpCkeQtPrKjL4X3/qK3JR7v8Hb9w=' 'sha256-+IEG4u73fIQ6g49wLIEpjMMoSV9HIQI3nZVoycfLA8U='; style-src 'unsafe-inline'">
     <title>TODO Report</title>
     <style>
         body {
@@ -143,7 +145,7 @@
     {% for label, field in field_filters.items() %}
         <div class="filter">
             <label for="{{ field }}Filter">{{ label }}</label>
-            <select id="{{ field }}Filter" onchange="filterTodos()">
+            <select id="{{ field }}Filter">
                 <option value="">-- All --</option>
                 {% set values = todos | map(attribute=field) | select | unique | list %}
                 {% for val in values %}
@@ -154,7 +156,7 @@
     {% endfor %}
 
     <div class="filter" style="align-self: flex-end;">
-        <button onclick="clearFilters()"
+        <button id="clear-filters"
                 style="padding: 0.5rem 1rem; background: #007acc; color: white; border: none; border-radius: 4px; cursor: pointer;">
             Clear Filters
         </button>
@@ -276,6 +278,8 @@
     }
 </script>
     <script>
+        document.querySelectorAll('select[id$="Filter"]').forEach(select => select.addEventListener('change', filterTodos));
+        document.getElementById('clear-filters').addEventListener('click', clearFilters);
         function clearFilters() {
             const selects = document.querySelectorAll('.filters select');
             selects.forEach(select => select.value = '');
